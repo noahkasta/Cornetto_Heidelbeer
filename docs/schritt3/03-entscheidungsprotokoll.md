@@ -63,7 +63,7 @@ Beobachtetes Verhalten:
 
 - Simon (Chrome): Die Seite öffnete sich, alle vier zuvor hinzugefügten Sessions waren sichtbar. Die Session-IDs wurden aus localStorage gelesen.
 - Noah (Chrome): Vier gemerkte Sessions an beiden Tagen wurden angezeigt, zwei davon mit Hinweis auf einen Zeitkonflikt. Alle Dateien kamen laut Network-Tab aus dem Service Worker oder dem Speicher des Browsers.
-- - Leo (Firefox, HTTP-Cache deaktiviert): Nach vorherigem Online-Laden
+- Leo (Firefox, HTTP-Cache deaktiviert): Nach vorherigem Online-Laden
   ließ sich `/my-program` offline direkt öffnen. Die gespeicherten
   Sessions wurden angezeigt. Eine Session wurde entfernt; nach
   erneutem Laden blieb diese Änderung erhalten.

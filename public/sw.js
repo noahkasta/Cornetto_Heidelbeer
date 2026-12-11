@@ -8,9 +8,9 @@
 
 const CACHE_PREFIX = 'cornetto-'
 
-const SHELL_CACHE = 'cornetto-shell-v4'
-const PAGE_CACHE = 'cornetto-pages-v4'
-const ASSET_CACHE = 'cornetto-assets-v4'
+const SHELL_CACHE = 'cornetto-shell-v5'
+const PAGE_CACHE = 'cornetto-pages-v5'
+const ASSET_CACHE = 'cornetto-assets-v5'
 
 // B1, B3, B4: App-Shell. Diese Seiten und Dateien werden bereits bei der
 // Installation des Service Workers gespeichert.
@@ -116,38 +116,31 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
 
   // Nur GET-Anfragen derselben Website behandeln.
-  self.addEventListener('fetch', (event) => {
-  const request = event.request
-  const url = new URL(request.url)
+  if (
+    request.method !== 'GET'
+    || url.origin !== self.location.origin
+  ) {
+    return
+  }
 
-  // Vorab gespeicherte Ressourcen im Shell-Cache suchen.
+  // HTML-Seiten über Seiten-Cache und App-Shell behandeln.
+  if (request.mode === 'navigate') {
+    event.respondWith(handleNavigation(request))
+    return
+  }
+
+  // Vorab gespeicherte Dateien im Shell-Cache suchen.
   if (PRECACHE_URLS.includes(url.pathname)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE))
     return
   }
 
-  // Nuxt-Dateien und Payloads aller Seiten berücksichtigen.
+  // Nuxt-Dateien, weitere Icons und Seiten-Payloads speichern.
   const isNuxtAsset = url.pathname.startsWith('/_nuxt/')
   const isIcon = url.pathname.startsWith('/icons/')
   const isPayload = url.pathname.endsWith('/_payload.json')
 
   if (isNuxtAsset || isIcon || isPayload) {
     event.respondWith(cacheFirst(request, ASSET_CACHE))
-  }
-})
-
-  // B1 und B2: statische App-Dateien und Nuxt-Payloads. Die Konferenzdaten
-  // stecken im JavaScript unter /_nuxt/ und werden hier mitgecacht.
-  // Lücke: Nur die Payload der Startseite wird erfasst (siehe Nachweis).
-  const isNuxtAsset = url.pathname.startsWith('/_nuxt/')
-  const isManifest = url.pathname === '/manifest.webmanifest'
-  const isIcon = url.pathname.startsWith('/icons/')
-  const isPayload = url.pathname.endsWith('.json')
-    && url.pathname.startsWith('/_payload')
-
-  if (isNuxtAsset || isManifest || isIcon || isPayload) {
-    event.respondWith(
-      cacheFirst(request, ASSET_CACHE)
-    )
   }
 })
