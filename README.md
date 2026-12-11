@@ -98,4 +98,12 @@ Der Service Worker (`public/sw.js`) wird nur im Produktionsmodus registriert. Of
 
 Team Cornetto Heidelbeere: Leo Bürger, Noah Wagner, Simon Horn
 
-## Anpassungen 3er Team
+## AI Reflexionen
+
+### Leo 
+- Was hat dich beim KI-Einsatz überrascht?
+Das Sie so schnell genau wusste was benötigt ist und den code sehr schnell generiert, geliefert hat. mit genauen anweisungen wo das reinmuss.
+- Welchen Vorschlag hast du bewusst abgelehnt oder stark verändert – und warum?
+Den Design vorscshlag, er war zu unpassend die CSS Farbwerte habe ich manuell angepasst. Der Skiplink sah nicht so schön aus.
+- Wo würdest du künftig bewusst keine KI einsetzen?
+Generell bei Design fragen, vllt. kann man dort KI als Inspiration verwenden aber die tatsächliche Komposition sollte man selber machen. Des weiteren würde ich Ki immernur Schritt für Schritt einsetzen bzw. Fragen und nicht ein allgemeines Ziel oder ein ganzes projekt als Prompt geben.

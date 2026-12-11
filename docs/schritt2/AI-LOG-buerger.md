@@ -202,3 +202,97 @@ ausgabe der icons
 
 **Projektbezug / Verständnis:**
 /
+# AI-Log Leo Schritt 4
+
+
+## 1. Skiplink im gemeinsamen Layout ergänzen
+
+**Datum:** 11.12.2026
+**Tool:** ChatGPT
+
+**Prompt:**
+Starten wir mit einem Skiplink, hilf mir ihn zu bauen.
+
+**Zweck:**
+Die gemeinsam vorgeschlagene Barrierefreiheitsverbesserung als kleinen
+Skiplink im bestehenden Nuxt-Projekt umsetzen.
+
+**Übernommen:**
+In `app/layouts/default.vue` wurde vor dem Header ein Link
+„Zum Hauptinhalt“ ergänzt. Sein Ziel ist `#main-content`.
+Der vorhandene Hauptbereich in `PageContainer.vue` erhielt dafür
+`id="main-content"` und `tabindex="-1"`.
+
+**Korrigiert/Abgelehnt:**
+Für diesen Umsetzungsschritt wurde keine zusätzliche JavaScript-Logik
+ergänzt. Die vorhandene HTML-Struktur wurde erweitert.
+
+**Prüfmethode:**
+Manueller Tastaturtest im Browser: Skiplink mit Tab erreichen,
+mit Enter aktivieren und mit dem nächsten Tab im Hauptinhalt
+weiternavigieren. Der Fokuswechsel auf „Mein Programm“ wurde
+im Chat als funktionierend bestätigt.
+
+## 2. Skiplink bei Tastaturfokus sichtbar machen
+
+**Datum:** 11.12.2026
+**Tool:** ChatGPT
+
+**Prompt:**
+> Der Skiplink klappt, wenn ich bei Speaker auf tab drücke skipt er auf Mein Programm nach rechts. wie machen wir mit dem Design weiter?
+
+**Zweck:**
+Den bereits funktionierenden Skiplink passend zum bestehenden
+Design gestalten und bei Tastaturfokus sichtbar machen.
+
+**Übernommen:**
+Der CSS-Vorschlag für `.skip-link` und `.skip-link:focus` wurde
+in `app/assets/css/main.css` ergänzt. Der Link wird zunächst
+über den oberen Bildschirmrand verschoben und bei Fokus eingeblendet.
+Farben und Abstände verwenden vorhandene Design-Tokens.
+
+**Korrigiert/Abgelehnt:**
+Die beobachtete Tab-Reihenfolge nach einem Klick auf „Speaker“
+wurde zunächst als mögliches Problem betrachtet. Nach Erklärung
+und erneutem Test war keine Änderung an der Navigation notwendig:
+Tab führt vom angeklickten Header-Link zum nächsten Header-Link.
+
+**Prüfmethode:**
+Manueller Tastaturtest auf der Speaker-Seite: Mit Shift+Tab
+den Skiplink erreichen, mit Enter aktivieren und anschließend
+mit Tab zu einem Speaker-Link im Hauptinhalt wechseln.
+Dieser Ablauf wurde im Chat als funktionierend bestätigt.
+
+## 3. Eigene Fokusdarstellung prüfen lassen
+
+**Datum:** 11.12.2026
+**Tool:** ChatGPT
+
+**Prompt:**
+
+nvm ich habe dieses visible gemacht, was hälst du davon?
+
+```css
+.page-container:focus-visible {
+  outline: 5px solid var(--color-focus-ring);
+  outline-offset: -5px;
+}
+```
+
+**Zweck:**
+Die selbst erstellte Fokusdarstellung des Hauptbereichs
+auf korrekte CSS-Verwendung prüfen lassen.
+
+**Übernommen:**
+Das Review bestätigte die Verwendung von `:focus-visible`,
+des vorhandenen Farb-Tokens und eines negativen Outline-Abstands.
+
+**Korrigiert/Abgelehnt:**
+Es handelt sich um eine eigene Anpassung.
+
+**Prüfmethode:**
+CSS-Review durch ChatGPT: gültige Eigenschaften, vorhandener
+Design-Token und nach innen versetzter Rahmen.
+
+## bewusst nicht mit AI erzeugt
+- page-container visible, Reflexionsfragen und Testing
