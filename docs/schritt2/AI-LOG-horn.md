@@ -190,3 +190,12 @@ Innerhalb von 60 Sekunden: 14:49:30
 Nach Ablauf des Cache-Intervalls: 14:50:49
 
 Die Ergebnisse entsprechen dem erwarteten Verhalten. Die Formulierung zur maximalen Aktualität wurde im ADR und in der Session-Detailseite präzisiert.
+6. AI-LOG nicht vergessen
+Diese Fehleranalyse eignet sich sehr gut für einen weiteren echten AI-LOG-Eintrag:
+- Datum: 13.12.2026
+- Tool: ChatGPT
+- Prompt: Hochgeladener Screenshot der ESLint-Fehlermeldung
+- Zweck: Analyse des bestehenden Lint-Fehlers in useMyProgram.ts.
+- Übernommen: Entfernung der redundanten Initialisierung von stored.
+- Korrigiert/Abgelehnt: Noch entsprechend deiner tatsächlichen Umsetzung ergänzen.
+- Prüfmethode: Erneute Ausführung von npm run lint sowie manueller Funktionstest von „Mein Programm“, insbesondere der Speicherung nach einem Neuladen der Seite.

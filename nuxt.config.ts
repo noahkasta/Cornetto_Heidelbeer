@@ -5,6 +5,7 @@ import conferenceData from './data/conference_data.json'
 const speakerRoutes = conferenceData.speakers.map(speaker => `/speakers/${speaker.id}`)
 
 export default defineNuxtConfig({
+  modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~~/tokens/tokens.css', '~/assets/css/main.css'],

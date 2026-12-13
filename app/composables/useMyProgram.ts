@@ -64,7 +64,7 @@ export function useMyProgram() {
   function hydrate() {
     if (!import.meta.client || hydrated.value) return
 
-    let stored: unknown = []
+    let stored: unknown 
     try {
       stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
     }
