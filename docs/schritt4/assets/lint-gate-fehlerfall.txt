@@ -1,0 +1,23 @@
+$ git log --oneline -1
+1e66a33  AI log, reflection and cross-review
+
+$ git commit -m "test: absichtlich fehlerhafter Commit"
+
+> lint
+> eslint .
+
+(node:34324) ExperimentalWarning: CommonJS module /Users/noahkasta/VSCode/FH Wien/Frontend/cornetto_heidelbeer/__placeholder__.js is loading ES Module /Users/noahkasta/VSCode/FH Wien/Frontend/cornetto_heidelbeer/node_modules/@stylistic/eslint-plugin/dist/index.js using require().
+Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+/Users/noahkasta/VSCode/FH Wien/Frontend/cornetto_heidelbeer/app/utils/lint-test.ts
+  1:7   error  'unusedVariable' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  1:23  error  Unexpected any. Specify a different type                                                   @typescript-eslint/no-explicit-any
+
+✖ 2 problems (2 errors, 0 warnings)
+
+husky - pre-commit script failed (code 1)
+Exit-Code: 1
+
+$ git log --oneline -1
+1e66a33  AI log, reflection and cross-review
